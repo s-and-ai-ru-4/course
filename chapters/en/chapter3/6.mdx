@@ -38,3 +38,30 @@ The skills you've developed here - data preprocessing, training configuration, e
 > - Use the 🤗 Hub to find pretrained models that are close to your task for better starting points
 > - Monitor your training with proper evaluation metrics and don't forget to save checkpoints
 > - Leverage the community - share your models and datasets to help others and get feedback on your work
+
+
+## Applied Lab: Trainable-Parameter Accounting (R16-T037)
+
+This local worked example demonstrates how to count total and trainable parameters from a named-parameter manifest and freeze parameters using prefix-based matching.
+
+**Lab files:** [R16-T037 README](./applied-labs/r16-t037/README.md)
+
+### Input fixture
+
+```python
+manifest = {
+    "encoder": 100,
+    "head": 20,
+}
+freeze_prefixes = ("encoder",)
+```
+
+### Expected output
+
+```text
+{'total_parameters': 120, 'trainable_parameters': 20, 'unmatched_freeze_prefixes': []}
+```
+
+### Scope and limitations
+
+This is a local accounting example using a small fixture. It does not load a real model, allocate GPU memory, or measure training performance.

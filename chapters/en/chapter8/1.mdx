@@ -15,3 +15,12 @@ More precisely, in this chapter you will learn:
 - How to write a good issue
 
 None of this is specifically related to 🤗 Transformers or the Hugging Face ecosystem, of course; the lessons from this chapter are applicable to most open source projects!
+## Applied lab: Worked decision example
+
+This local Python example demonstrates a small decision process and a refactoring that extracts a named responsibility while preserving the decisions for the supplied fixtures.
+
+The example includes normal, boundary, and missing-information scenarios. It compares the baseline and refactored outputs and runs each scenario in a fresh process.
+
+See the [R16-T036 worked decision example](./applied-labs/r16-t036/README.md) for the code, tests, and instructions.
+
+**Scope and limitations:** This is a deterministic teaching fixture, not a real upload service or authentication system. Its equivalence check covers the supplied scenarios and does not constitute a formal proof for every possible input. Review the decision rules and refactoring rationale before applying them to a real system.
