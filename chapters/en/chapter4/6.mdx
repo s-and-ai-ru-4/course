@@ -226,3 +226,20 @@ Let's test what you learned in this chapter!
 		}
 	]}
 />
+## Applied lab: Token-budget preflight (R16-T038)
+
+This local teaching lab demonstrates a simple prompt-length preflight check.
+It retains tokens up to a configured budget, reports removed tokens, and marks whether truncation occurred.
+
+The example uses whitespace splitting as a teaching approximation. It is not a real language-model tokenizer and does not measure actual model tokens. The exercise runs locally without a cloud model.
+
+**Lab files:**
+- [Lab instructions](./applied-labs/r16-t038/README.md)
+- [Example](./applied-labs/r16-t038/example.py)
+- [Tests](./applied-labs/r16-t038/test_example.py)
+
+**Run the example from the repository root:** `python3 chapters/en/chapter4/applied-labs/r16-t038/example.py`
+
+**Run the tests:** `python3 -m unittest discover -s chapters/en/chapter4/applied-labs/r16-t038 -p "test_*.py"`
+
+Expected fixture: input `one two three four`, budget `3`; retained tokens are `one`, `two`, and `three`; removed tokens are `1`; truncated is `True`.

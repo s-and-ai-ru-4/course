@@ -21,4 +21,46 @@ This chapter will begin with an end-to-end example where we use a model and a to
 Then we'll look at the tokenizer API, which is the other main component of the `pipeline()` function. Tokenizers take care of the first and last processing steps, handling the conversion from text to numerical inputs for the neural network, and the conversion back to text when it is needed. Finally, we'll show you how to handle sending multiple sentences through a model in a prepared batch, then wrap it all up with a closer look at the high-level `tokenizer()` function.
 
 > [!TIP]
-> ⚠️ In order to benefit from all features available with the Model Hub and 🤗 Transformers, we recommend <a href="https://huggingface.co/join">creating an account</a>.
+> ⚠️ In order to benefit from all features available with the Model Hub and 🤗 Transformers, we recommend <a href="https://huggingface.co/join">creating an account</a>.## Applied Lab: Worked Decision Example (R16-T039)
+
+This local teaching experiment demonstrates a small decision rule using controlled input facts. It is inspired by the chapter's emphasis on understandable and flexible workflows, but it does not load or evaluate a Transformer model.
+
+The example uses three scenarios:
+
+- **Normal:** confidence is above the threshold, so the decision is `PROCESS`.
+- **Boundary:** confidence equals the threshold; equality is accepted, so the decision is `PROCESS`.
+- **Missing information:** confidence is unavailable, so the decision is `NEED_INFORMATION`.
+
+See the [R16-T039 applied lab example](./applied-labs/r16-t039/example.py) and its tests.
+
+Run the experiment from the repository root:
+
+    python3 chapters/en/chapter2/applied-labs/r16-t039/example.py
+
+Run its tests:
+
+    python3 -m unittest discover -s chapters/en/chapter2/applied-labs/r16-t039 -p "test_*.py"
+
+The fixture-size comparison uses the first 1, 2, and 3 scenarios. The expected correctness is 1.00 for each size in this deterministic fixture. These results measure agreement with the local decision table only, not real-world model accuracy or performance.tail -25 chapters/en/chapter2/1.mdx
+
+## Applied Lab: Worked Decision Example (R16-T039)
+
+This local teaching experiment demonstrates a small decision rule using controlled input facts. It is inspired by the chapter's emphasis on understandable workflows, but it does not load or evaluate a Transformer model.
+
+The example uses three scenarios:
+
+- **Normal:** confidence is above the threshold, so the decision is `PROCESS`.
+- **Boundary:** confidence equals the threshold; equality is accepted, so the decision is `PROCESS`.
+- **Missing information:** confidence is unavailable, so the decision is `NEED_INFORMATION`.
+
+See the [R16-T039 applied lab example](./applied-labs/r16-t039/example.py) and its tests.
+
+Run the experiment from the repository root:
+
+    python3 chapters/en/chapter2/applied-labs/r16-t039/example.py
+
+Run its tests:
+
+    python3 -m unittest discover -s chapters/en/chapter2/applied-labs/r16-t039 -p "test_*.py"
+
+The fixture-size comparison uses the first 1, 2, and 3 scenarios. Correctness is 1.00 for each size in this deterministic fixture. These results measure agreement with the local decision table only, not real-world model accuracy or performance.
