@@ -1,0 +1,17 @@
+{
+  "normal": {
+    "size_mb": 100,
+    "authenticated": true,
+    "expected": "UPLOAD_FILE"
+  },
+  "boundary": {
+    "size_mb": 5000,
+    "authenticated": true,
+    "expected": "UPLOAD_FILE"
+  },
+  "missing": {
+    "size_mb": null,
+    "authenticated": true,
+    "expected": "NEED_INFORMATION"
+  }
+}
