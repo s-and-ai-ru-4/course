@@ -1,0 +1,2 @@
+Decision table passed.
+{'decision': 'UPLOAD_FILE', 'result': {'status': 'simulated', 'method': 'UPLOAD_FILE', 'model': 'example-model'}}
