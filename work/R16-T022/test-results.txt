@@ -1,0 +1,9 @@
+test_all_missing_training_data (test_example.TestMeanImputer.test_all_missing_training_data) ... ok
+test_single_valid_value (test_example.TestMeanImputer.test_single_valid_value) ... ok
+test_training_mean_and_validation (test_example.TestMeanImputer.test_training_mean_and_validation) ... ok
+test_transform_before_fit (test_example.TestMeanImputer.test_transform_before_fit) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

@@ -1,0 +1,16 @@
+Training input: [2, None, 4]
+Validation input: [100, None]
+Expected learned mean: 3
+Expected transformed output: [100, 3]
+Actual transformed output: [100, 3.0]
+
+Intentional failure check:
+Wrong expected output: [100, 100]
+Actual output: [100, 3.0]
+Result: AssertionError
+Test exit code: 1
+
+Boundary checks:
+[5] -> learned mean 5
+[None, None] -> ValueError
+Transform before fit -> ValueError

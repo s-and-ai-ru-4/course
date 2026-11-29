@@ -111,6 +111,54 @@ Behind the scenes, `label` is of type `ClassLabel`, and the mapping of integers 
 
 ### Preprocessing a dataset[[preprocessing-a-dataset]]
 
+### Applied example: avoiding data leakage during imputation
+
+When preprocessing data, values learned from the training split
+should also be used when transforming validation and test splits.
+Calculating these values again from validation or test data can
+cause data leakage.
+
+Consider this local example:
+
+- Training data: `[2, None, 4]`
+- Learned training mean: `3`
+- Validation data: `[100, None]`
+- Transformed validation data: `[100, 3]`
+
+The imputer learns the mean using `fit()` on training data only.
+It then uses the stored mean through `transform()` without
+refitting on validation data.
+
+Run the example using Python 3:
+
+```bash
+python3 chapters/en/chapter3/applied-labs/r16-t022/example.py
+```
+
+Expected output:
+
+```text
+Learned mean: 3.0
+Result: [100, 3.0]
+```
+
+Run the automated checks:
+
+```bash
+python3 -m unittest discover -s chapters/en/chapter3/applied-labs/r16-t022 -p "test_*.py" -v
+```
+
+The fixture also checks the smallest valid training input `[5]`
+and rejects all-missing training input `[None, None]`.
+
+This is a local educational simulation of fit/transform behavior.
+It does not download or train a machine learning model and does
+not represent a real external service or physical hardware.
+
+See the [applied example](applied-labs/r16-t022/README.md)
+for implementation details and limitations.
+
+
 <Youtube id="0u3ioSwev3s"/>
 
 To preprocess the dataset, we need to convert the text to numbers the model can make sense of. As you saw in the [previous chapter](/course/chapter2), this is done with a tokenizer. We can feed the tokenizer one sentence or a list of sentences, so we can directly tokenize all the first sentences and all the second sentences of each pair like this:
