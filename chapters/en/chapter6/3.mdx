@@ -462,3 +462,12 @@ And we get the same results as with our second pipeline!
 ```
 
 Another example of a task where these offsets are extremely useful is question answering. Diving into that pipeline, which we'll do in the next section, will also enable us to take a look at one last feature of the tokenizers in the 🤗 Transformers library: dealing with overflowing tokens when we truncate an input to a given length.
+## Applied Lab: Local Token-to-Character Alignment (`R16-T043`)
+
+This local Python 3 standard-library simulation ([`applied-labs/r16-t043/example.py`](applied-labs/r16-t043/example.py)) validates non-overlapping half-open character spans `[start, end)` and compares a direct interval check against an explicit per-character lookup table. It simulates offset mapping locally without loading a pretrained tokenizer model.
+
+**Fixture & Invocation:**
+- Text: `"red apple"` with spans `[(0, 3), (4, 9)]`
+- Character `5` maps to token `1`; separating space at index `3` maps to `None`.
+
+```bash
