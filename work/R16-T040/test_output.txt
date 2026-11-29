@@ -1,0 +1,9 @@
+test_exact_multiple_boundary (test_example.TestGradientAccumulationAccounting.test_exact_multiple_boundary) ... ok
+test_invalid_inputs_raise (test_example.TestGradientAccumulationAccounting.test_invalid_inputs_raise) ... ok
+test_ten_batches_accum_four_and_zero_batches (test_example.TestGradientAccumulationAccounting.test_ten_batches_accum_four_and_zero_batches) ... ok
+test_three_applied_questions_and_checks (test_example.TestGradientAccumulationAccounting.test_three_applied_questions_and_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

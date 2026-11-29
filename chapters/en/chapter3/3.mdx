@@ -370,3 +370,6 @@ Test your understanding of the Trainer API and fine-tuning concepts:
 > - `compute_metrics` enables custom evaluation metrics beyond just training loss
 > - Modern features like mixed precision (`fp16=True`) and gradient accumulation can significantly improve training efficiency
 
+## Applied Lab: Gradient-Accumulation Accounting (`R16-T040`)
+Local Python 3 simulation ([`applied-labs/r16-t040/example.py`](applied-labs/r16-t040/example.py)) tracking 1-indexed optimizer step boundaries with final partial-batch flushing (`10` batches, accumulation `4` -> `[4, 8, 10]`; `0` batches -> `[]`) and verifying three applied assessment questions. Pure accounting simulation without model training or GPU execution.
+Run: `python3 chapters/en/chapter3/applied-labs/r16-t040/example.py` and `python3 -m unittest discover -s chapters/en/chapter3/applied-labs/r16-t040 -p "test_*.py"`.
