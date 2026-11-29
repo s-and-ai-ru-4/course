@@ -1,0 +1,8 @@
+test_custom_callable_adapter_injection (test_example.TestDebuggingDecisionAdapter.test_custom_callable_adapter_injection) ... ok
+test_published_scenarios_pass_with_local_adapter (test_example.TestDebuggingDecisionAdapter.test_published_scenarios_pass_with_local_adapter) ... ok
+test_tampered_decision_fails_checker (test_example.TestDebuggingDecisionAdapter.test_tampered_decision_fails_checker) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

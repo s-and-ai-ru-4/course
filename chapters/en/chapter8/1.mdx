@@ -15,3 +15,6 @@ More precisely, in this chapter you will learn:
 - How to write a good issue
 
 None of this is specifically related to 🤗 Transformers or the Hugging Face ecosystem, of course; the lessons from this chapter are applicable to most open source projects!
+## Applied Lab: Debugging Decision Worked Example (`R16-T045`)
+Local Python 3 simulation ([`applied-labs/r16-t045/example.py`](applied-labs/r16-t045/example.py)) using an offline callable issue-lookup adapter (`local_issue_lookup_adapter`) to evaluate normal (`CUDA_OOM_BATCH_64` + repro -> `REDUCE_BATCH_SIZE`), boundary (unknown error + repro -> `OPEN_FORUM_ISSUE`), and missing-info (missing repro -> `GATHER_MINIMAL_REPRO`) scenarios. Does not query live network services or real Hub threads.
+Run: `python3 chapters/en/chapter8/applied-labs/r16-t045/example.py` and `python3 -m unittest discover -s chapters/en/chapter8/applied-labs/r16-t045 -p "test_*.py"`.
