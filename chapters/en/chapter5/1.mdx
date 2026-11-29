@@ -19,4 +19,6 @@ But this is just scratching the surface of what 🤗 Datasets can do! In this ch
 * What the heck are "memory mapping" and Apache Arrow?
 * How can you create your own dataset and push it to the Hub?
 
-The techniques you learn here will prepare you for the advanced tokenization and fine-tuning tasks in [Chapter 6](/course/chapter6) and [Chapter 7](/course/chapter7) -- so grab a coffee and let's get started!
+The techniques you learn here will prepare you for the advanced tokenization and fine-tuning tasks in [Chapter 6](/course/chapter6) and [Chapter 7](/course/chapter7) -- so grab a coffee and let's get started!## Applied Lab: Dataset Strategy Worked Decision Example (`R16-T044`)
+Local Python 3 simulation ([`applied-labs/r16-t044/example.py`](applied-labs/r16-t044/example.py)) modeling normal (`squad`, 0.1/16 GB -> `STANDARD_LOAD_DATASET`), boundary (`c4-subset`, 8/16 GB -> `STANDARD_LOAD_DATASET`), and missing-info (`openwebtext`, missing RAM -> `REQUEST_MISSING_FACTS`) decisions without downloading datasets.
+Run: `python3 chapters/en/chapter5/applied-labs/r16-t044/example.py` and `python3 -m unittest discover -s chapters/en/chapter5/applied-labs/r16-t044 -p "test_*.py"`.
