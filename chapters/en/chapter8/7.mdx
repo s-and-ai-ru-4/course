@@ -202,3 +202,8 @@ Which of the following might be a good choice for the title of a forum topic to 
 		}
 	]}
 />
+
+
+## Applied example: token budget preflight
+
+The linked [applied lab](./applied-labs/r16-t047/README.md) uses a deterministic whitespace split as a teaching approximation. With `one two three four` and budget `3`, it retains `one`, `two`, and `three`, reports one removed token, and marks the input truncated. Empty input retains nothing; negative budgets fail. A model's tokenizer may produce different tokens.
