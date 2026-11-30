@@ -1,0 +1,7 @@
+Task: R16-T050
+Python: 3.9.6
+
+input: text="one two three four", budget=3
+expected: retained=[one, two, three], removed_count=1, truncated=True
+actual: retained=[one, two, three], removed_count=1, truncated=True
+question checks: prediction passed; negative-budget diagnosis passed; zero-budget/empty-input boundary passed
