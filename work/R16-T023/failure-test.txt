@@ -1,0 +1,1 @@
+PASS: Negative budget correctly rejected

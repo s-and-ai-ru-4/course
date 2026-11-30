@@ -1,0 +1,11 @@
+test_empty_input (test_example.TestApplyBudget.test_empty_input) ... ok
+test_expected_results_table (test_example.TestApplyBudget.test_expected_results_table) ... ok
+test_float_budget (test_example.TestApplyBudget.test_float_budget) ... ok
+test_negative_budget (test_example.TestApplyBudget.test_negative_budget) ... ok
+test_normal_input (test_example.TestApplyBudget.test_normal_input) ... ok
+test_string_budget (test_example.TestApplyBudget.test_string_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
