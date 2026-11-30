@@ -1,0 +1,7 @@
+Task: R16-T048
+Python: 3.9.6
+
+input: ten ordered observations with timestamps 0..9
+expected: train=6, validation=2, test=2; all timestamps in train precede validation and test
+actual: train=6, validation=2, test=2; ordering assertions pass
+invalid input: duplicate timestamp rejected with ValueError("timestamps must be unique"); valid next call succeeds
