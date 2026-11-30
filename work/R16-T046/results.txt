@@ -1,0 +1,6 @@
+Task: R16-T046
+Python: 3.9.6
+
+input: name="Anjan", topic="safe {topic} text"
+expected: Answer the topic: safe {topic} text\nStudent: Anjan
+actual: Answer the topic: safe {topic} text\nStudent: Anjan

@@ -261,3 +261,8 @@ Understanding LLM inference is crucial for effectively deploying and optimizing 
 By mastering these concepts, you'll be better equipped to build applications that leverage LLMs effectively and efficiently.
 
 Remember that the field of LLM inference is rapidly evolving, with new techniques and optimizations emerging regularly. Stay curious and keep experimenting with different approaches to find what works best for your specific use cases.
+
+
+## Applied example: prompt template fields
+
+The local Python fixture renders the `name` and `topic` fields, rejects missing or unknown keys, and leaves braces in supplied values literal. Run the example and its standard-library tests as described in the [applied lab README](./applied-labs/r16-t046/README.md). This checks formatting and input validation only; templating alone does not prevent prompt injection. It uses no model or remote service.
