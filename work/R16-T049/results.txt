@@ -1,0 +1,4 @@
+Task: R16-T049
+Python: 3.9.6
+
+cases and expected/actual: red -> {word_count: 1, unique_count: 1}; red red -> {word_count: 2, unique_count: 1}; red red apple -> {word_count: 3, unique_count: 2}. All matched. Metric: exact contract correctness.

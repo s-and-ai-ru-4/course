@@ -22,3 +22,8 @@ If you want to learn more about Gradio you can
 - Take a look at [Demos](https://github.com/gradio-app/gradio/tree/main/demo) in the repo, there are quite a lot of examples there.
 - See the [Guides](https://gradio.app/guides/) page, where you can find guides about cool and advanced features.
 - Check the [Docs](https://gradio.app/docs/) page to learn the details.
+
+
+## Applied example: callback input and output contract
+
+See the [local callback lab](./applied-labs/r16-t049/README.md) for a pure function with input `red red apple` and output `{word_count: 3, unique_count: 2}`. It validates output keys and integer values without launching Gradio. Three fixed input sizes all satisfy the contract; the reported counts describe the fixture only, not model accuracy or UI performance.
