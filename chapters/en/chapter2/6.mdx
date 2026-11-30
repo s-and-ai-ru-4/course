@@ -131,3 +131,8 @@ sequences = ["I've been waiting for a HuggingFace course my whole life.", "So ha
 tokens = tokenizer(sequences, padding=True, truncation=True, return_tensors="pt")
 output = model(**tokens)
 ```
+
+
+## Applied example: chronological evaluation split
+
+The [local applied lab](./applied-labs/r16-t048/README.md) sorts timestamped observations and allocates the earliest 60%, next 20%, and latest 20% for a ten-row fixture. Duplicate timestamps produce a clear error; a subsequent valid input recovers. Keeping later observations out of training illustrates temporal leakage prevention, while real evaluation still requires a task-specific forecast origin and data policy.
