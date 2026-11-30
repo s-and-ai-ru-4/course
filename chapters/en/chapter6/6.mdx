@@ -357,3 +357,37 @@ tokenize("This is the Hugging Face course!")
 ```
 
 That's it for the WordPiece algorithm! Now let's take a look at Unigram.
+
+## Applied example: WordPiece failure and recovery
+
+This local Python example demonstrates longest-prefix vocabulary matching,
+continuation tokens (`##`), and unknown-word handling (`[UNK]`).
+
+It uses the fixture `{"play", "##ing", "cat"}`:
+
+- `playing` → `["play", "##ing"]`
+- `cat` → `["cat"]`
+- `dog` → `["[UNK]"]`
+
+It also demonstrates missing-vocabulary failure and recovery on the next
+valid input. The missing vocabulary raises a `ValueError`, which is caught
+before processing the valid input.
+
+This is a simplified local simulation, not a complete trained WordPiece
+tokenizer or a real model/service.
+
+See the [R16-T018 applied example](./applied-labs/r16-t018/README.md).
+
+Run from the repository root:
+
+```bash
+python3 chapters/en/chapter6/applied-labs/r16-t018/example.py
+```
+
+Run tests:
+
+```bash
+python3 -m unittest discover -s chapters/en/chapter6/applied-labs/r16-t018 -p "test_*.py"
+```
+
+Prerequisite: Python 3 standard library only.
