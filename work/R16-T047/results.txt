@@ -1,0 +1,6 @@
+Task: R16-T047
+Python: 3.9.6
+
+input: text="one two three four", budget=3
+expected: retained=[one, two, three], removed_count=1, truncated=True
+actual: retained=[one, two, three], removed_count=1, truncated=True
