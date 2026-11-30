@@ -1,0 +1,32 @@
+test_cat (test_example.TestWordPiece.test_cat) ... FAIL
+test_missing_vocabulary (test_example.TestWordPiece.test_missing_vocabulary) ... ok
+test_playing (test_example.TestWordPiece.test_playing) ... ok
+test_recovery_after_error (test_example.TestWordPiece.test_recovery_after_error) ... ok
+test_unknown_word (test_example.TestWordPiece.test_unknown_word) ... ok
+
+======================================================================
+FAIL: test_cat (test_example.TestWordPiece.test_cat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/montichaudhary/course/chapters/en/chapter6/applied-labs/r16-t018/test_example.py", line 19, in test_cat
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        tokenize_word("cat", self.vocab),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ["wrong"]
+        ^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['cat'] != ['wrong']
+
+First differing element 0:
+'cat'
+'wrong'
+
+- ['cat']
++ ['wrong']
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=1)
