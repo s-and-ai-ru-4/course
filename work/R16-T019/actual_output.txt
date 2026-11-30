@@ -1,0 +1,4 @@
+tokens ['lo', 'w', 'e', 'r']
+small {'words': 1, 'pair': ('l', 'o'), 'pair_count': 1, 'tokens_before': 5, 'tokens_after': 4, 'reduction': 0.2, 'pairs_scanned': 4}
+medium {'words': 4, 'pair': ('w', 'e'), 'pair_count': 3, 'tokens_before': 21, 'tokens_after': 18, 'reduction': 0.143, 'pairs_scanned': 17}
+large {'words': 16, 'pair': ('w', 'e'), 'pair_count': 12, 'tokens_before': 84, 'tokens_after': 72, 'reduction': 0.143, 'pairs_scanned': 68}

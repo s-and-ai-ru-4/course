@@ -1,0 +1,5 @@
+Error: Vocabulary is missing.
+Recovery successful!
+Output: ['play', '##ing']
+cat: ['cat']
+dog: ['[UNK]']

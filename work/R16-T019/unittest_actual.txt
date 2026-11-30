@@ -1,0 +1,16 @@
+test_empty (test_example.Boundary.test_empty) ... ok
+test_overlap (test_example.Boundary.test_overlap) ... ok
+test_single_token (test_example.Boundary.test_single_token) ... ok
+test_bad_pair (test_example.Failure.test_bad_pair) ... ok
+test_bad_tokens (test_example.Failure.test_bad_tokens) ... ok
+test_no_pairs (test_example.Failure.test_no_pairs) ... ok
+test_comparison_configs (test_example.Normal.test_comparison_configs) ... ok
+test_contract (test_example.Normal.test_contract) ... ok
+test_counts (test_example.Normal.test_counts) ... ok
+test_order_preserved (test_example.Normal.test_order_preserved) ... ok
+test_unmatched_stays (test_example.Normal.test_unmatched_stays) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.000s
+
+OK

@@ -1,0 +1,10 @@
+test_cat (test_example.TestWordPiece.test_cat) ... ok
+test_missing_vocabulary (test_example.TestWordPiece.test_missing_vocabulary) ... ok
+test_playing (test_example.TestWordPiece.test_playing) ... ok
+test_recovery_after_error (test_example.TestWordPiece.test_recovery_after_error) ... ok
+test_unknown_word (test_example.TestWordPiece.test_unknown_word) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

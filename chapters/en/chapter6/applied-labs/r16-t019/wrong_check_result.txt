@@ -1,0 +1,2 @@
+wrong_check exit=1
+unittest exit=0
