@@ -150,6 +150,44 @@ For some languages, the [course YouTube videos](https://youtube.com/playlist?lis
 > Don't see your language in the above table or you'd like to contribute to an existing translation? You can help us translate the course by following the instructions <a href="https://github.com/huggingface/course#translating-the-course-into-your-language">here</a>.
 
 ## Let's go 🚀
+## Applied Lab: Token Budget Demonstration
+
+In this lab, we will explore a simple local token budget using Python.
+
+A token budget limits how many whitespace-separated words are retained from an input text.
+
+**Important:** This is a teaching approximation, not a real model tokenizer. Real AI models may split text differently.
+
+### Try it yourself
+
+Run this command from the repository root:
+
+```bash
+python3 chapters/en/chapter1/applied-labs/r16-t023/example.py
+```
+
+Input:
+
+```text
+one two three four
+```
+
+Budget: `3`
+
+Expected output:
+
+```text
+Input: one two three four
+Budget: 3
+Original tokens: 4
+Retained tokens: ['one', 'two', 'three']
+Removed tokens: 1
+Truncated: True
+```
+
+The program demonstrates how a token budget can limit retained text. It runs locally and does not call an AI model or external API.
+
+See the [R16-T023 Applied Lab](applied-labs/r16-t023/README.md) for the implementation and tests.
 
 Are you ready to roll? In this chapter, you will learn:
 

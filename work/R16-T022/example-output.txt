@@ -1,0 +1,4 @@
+Training data: [2, None, 4]
+Learned mean: 3.0
+Validation data: [100, None]
+Result: [100, 3.0]
