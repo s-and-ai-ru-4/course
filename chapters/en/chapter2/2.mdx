@@ -230,3 +230,27 @@ We have successfully reproduced the three steps of the pipeline: preprocessing w
 
 > [!TIP]
 > ✏️ **Try it out!** Choose two (or more) texts of your own and run them through the `sentiment-analysis` pipeline. Then replicate the steps you saw here yourself and check that you obtain the same results!
+
+## Applied Lab: Retrieval with Source Attribution (Boundary Cases)[[applied-lab-r16-t032]]
+
+For a self-contained boundary-case lab on deterministic retrieval with source attribution, see [R16-T032: Retrieval with Source Attribution — Boundary-Case Lab](./applied-labs/r16-t032/README.md). This lab provides a Python-standard-library **lexical test double** (not production vector search) to exercise ranking, tie-breaking, and edge-case inputs.
+
+- **Prerequisites:** Python 3 (standard library only; no external packages required).
+- **Fixture:** `A='red apple'`, `B='green apple'`, `C='blue sky'`.
+- **Invocation:**
+
+```bash
+python3 chapters/en/chapter2/applied-labs/r16-t032/example.py
+python3 -m unittest discover -s chapters/en/chapter2/applied-labs/r16-t032 -p 'test_*.py'
+```
+
+- **Expected output:**
+
+```text
+Lexical Retrieval Test Double (not production vector search)
+Fixture: {'A': 'red apple', 'B': 'green apple', 'C': 'blue sky'}
+Query: 'red apple' -> [('A', 2), ('B', 1)]
+Query: 'ocean' -> []
+```
+
+- **Limitations:** Uses lowercase whitespace word-set overlap only; it does not perform punctuation stripping, stemming, term-frequency weighting, or semantic vector similarity search.
