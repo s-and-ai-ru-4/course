@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/montichaudhary/course/chapters/en/chapter7/applied-labs/r16-t020/example.py", line 57, in <module>
+    main()
+    ~~~~^^
+  File "/Users/montichaudhary/course/chapters/en/chapter7/applied-labs/r16-t020/example.py", line 51, in main
+    result = check_prompt_budget(args.prompt, args.budget)
+  File "/Users/montichaudhary/course/chapters/en/chapter7/applied-labs/r16-t020/example.py", line 16, in check_prompt_budget
+    raise ValueError("Budget cannot be negative")
+ValueError: Budget cannot be negative
+Exit code: 1

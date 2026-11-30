@@ -1,0 +1,12 @@
+{
+  "tokenizer": "whitespace teaching approximation",
+  "budget": 3,
+  "original_token_count": 4,
+  "retained_tokens": [
+    "one",
+    "two",
+    "three"
+  ],
+  "removed_tokens": 1,
+  "truncated": true
+}
