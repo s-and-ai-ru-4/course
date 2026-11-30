@@ -1,0 +1,3 @@
+Normal input: prompt=one two three four, budget=3
+Empty input: prompt=empty string, budget=3
+Invalid input: prompt=one two, budget=-1

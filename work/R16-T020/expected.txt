@@ -1,0 +1,3 @@
+Normal: original_token_count=4, retained_tokens=[one, two, three], removed_tokens=1, truncated=true
+Empty: original_token_count=0, retained_tokens=[], removed_tokens=0, truncated=false
+Invalid budget: ValueError: Budget cannot be negative
