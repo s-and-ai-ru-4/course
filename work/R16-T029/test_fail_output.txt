@@ -1,0 +1,31 @@
+test_boundary_points_are_inclusive (test_example.GeofenceEvaluationTests.test_boundary_points_are_inclusive) ... FAIL
+test_controlled_comparison_across_three_batch_sizes (test_example.GeofenceEvaluationTests.test_controlled_comparison_across_three_batch_sizes) ... FAIL
+test_interior_point_is_inside (test_example.GeofenceEvaluationTests.test_interior_point_is_inside) ... ok
+test_invalid_latitude_100_is_rejected (test_example.GeofenceEvaluationTests.test_invalid_latitude_100_is_rejected) ... ok
+test_invalid_longitude_and_non_finite_rejected (test_example.GeofenceEvaluationTests.test_invalid_longitude_and_non_finite_rejected) ... ok
+test_non_numeric_coordinates_raise_type_error (test_example.GeofenceEvaluationTests.test_non_numeric_coordinates_raise_type_error) ... ok
+test_outside_point_is_false (test_example.GeofenceEvaluationTests.test_outside_point_is_false) ... ok
+
+======================================================================
+FAIL: test_boundary_points_are_inclusive (test_example.GeofenceEvaluationTests.test_boundary_points_are_inclusive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dipesh/course/chapters/en/chapter5/applied-labs/r16-t029/test_example.py", line 11, in test_boundary_points_are_inclusive
+    self.assertTrue(is_inside_geofence(10, 70))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_controlled_comparison_across_three_batch_sizes (test_example.GeofenceEvaluationTests.test_controlled_comparison_across_three_batch_sizes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dipesh/course/chapters/en/chapter5/applied-labs/r16-t029/test_example.py", line 39, in test_controlled_comparison_across_three_batch_sizes
+    self.assertEqual(summary.correct_classifications, summary.records_processed)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 10
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+FAILED (failures=2)
+EXIT_CODE=1

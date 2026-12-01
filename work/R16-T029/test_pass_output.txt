@@ -1,0 +1,12 @@
+test_boundary_points_are_inclusive (test_example.GeofenceEvaluationTests.test_boundary_points_are_inclusive) ... ok
+test_controlled_comparison_across_three_batch_sizes (test_example.GeofenceEvaluationTests.test_controlled_comparison_across_three_batch_sizes) ... ok
+test_interior_point_is_inside (test_example.GeofenceEvaluationTests.test_interior_point_is_inside) ... ok
+test_invalid_latitude_100_is_rejected (test_example.GeofenceEvaluationTests.test_invalid_latitude_100_is_rejected) ... ok
+test_invalid_longitude_and_non_finite_rejected (test_example.GeofenceEvaluationTests.test_invalid_longitude_and_non_finite_rejected) ... ok
+test_non_numeric_coordinates_raise_type_error (test_example.GeofenceEvaluationTests.test_non_numeric_coordinates_raise_type_error) ... ok
+test_outside_point_is_false (test_example.GeofenceEvaluationTests.test_outside_point_is_false) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

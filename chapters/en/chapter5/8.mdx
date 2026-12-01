@@ -229,3 +229,28 @@ dataset[0]
 		},
 	]}
 />
+
+## Applied Lab: Geofence Membership Evaluation Experiment[[applied-lab-r16-t029]]
+
+For a self-contained evaluation lab on inclusive rectangular coordinate classification, see [R16-T029: Geofence Membership — Evaluation Experiment](./applied-labs/r16-t029/README.md). This fixture uses coordinate order `(latitude, longitude)` with inclusive bounds `latitude in [10, 20]` and `longitude in [70, 80]`; it is **not** a spherical-distance or geodesic model.
+
+- **Prerequisites:** Python 3 (standard library only; no external packages or hardware required).
+- **Fixture:** `(15, 75)` -> `True`; boundary `(10, 70)` -> `True`; `(21, 75)` -> `False`; invalid latitude `100` -> `ValueError`; plus controlled batches of `10`, `100`, and `1000` records.
+- **Invocation:**
+
+```bash
+python3 chapters/en/chapter5/applied-labs/r16-t029/example.py
+python3 -m unittest discover -s chapters/en/chapter5/applied-labs/r16-t029 -p 'test_*.py'
+```
+
+- **Expected output:**
+
+```text
+Inclusive Rectangular Teaching Geofence: lat=[10, 20], lon=[70, 80]
+Note: NOT a spherical-distance or geodesic model.
+Point (15, 75) -> inside=True
+Point (10, 70) -> inside=True
+Point (21, 75) -> inside=False
+```
+
+- **Limitations:** Rectangular degree bounds are a teaching simplification only and are **not** a spherical-distance model; they ignore Earth curvature and make no claim about real-world model accuracy.

@@ -1,0 +1,9 @@
+Inclusive Rectangular Teaching Geofence: lat=[10, 20], lon=[70, 80]
+Note: NOT a spherical-distance or geodesic model.
+Point (15, 75) -> inside=True
+Point (10, 70) -> inside=True
+Point (21, 75) -> inside=False
+Controlled batch comparison:
+  size=10: processed=10, inside=6, outside=4, correct=10/10, elapsed_ms=0.0039
+  size=100: processed=100, inside=60, outside=40, correct=100/100, elapsed_ms=0.0202
+  size=1000: processed=1000, inside=600, outside=400, correct=1000/1000, elapsed_ms=0.1950
