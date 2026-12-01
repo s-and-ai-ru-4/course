@@ -1,0 +1,6 @@
+Whitespace-Token Budget Preflight (teaching approximation, not a real model tokenizer)
+[MATCH] prompt='one two three four' budget=3 -> direct=(retained=['one', 'two', 'three'], removed=1, truncated=True) | independent=(retained=['one', 'two', 'three'], removed=1, truncated=True)
+[MATCH] prompt='one two three' budget=3 -> direct=(retained=['one', 'two', 'three'], removed=0, truncated=False) | independent=(retained=['one', 'two', 'three'], removed=0, truncated=False)
+[MATCH] prompt='' budget=3 -> direct=(retained=[], removed=0, truncated=False) | independent=(retained=[], removed=0, truncated=False)
+[MATCH] prompt='   \t\n  ' budget=3 -> direct=(retained=[], removed=0, truncated=False) | independent=(retained=[], removed=0, truncated=False)
+[MATCH] prompt='one two' budget=0 -> direct=(retained=[], removed=2, truncated=True) | independent=(retained=[], removed=2, truncated=True)

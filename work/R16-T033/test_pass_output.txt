@@ -1,0 +1,12 @@
+test_direct_and_independent_match_expected_table (test_example.TokenBudgetPreflightTests.test_direct_and_independent_match_expected_table) ... ok
+test_empty_and_whitespace_inputs_retain_none (test_example.TokenBudgetPreflightTests.test_empty_and_whitespace_inputs_retain_none) ... ok
+test_exact_fit_retains_all_without_truncation (test_example.TokenBudgetPreflightTests.test_exact_fit_retains_all_without_truncation) ... ok
+test_invalid_types_raise_type_error (test_example.TokenBudgetPreflightTests.test_invalid_types_raise_type_error) ... ok
+test_negative_budget_raises_value_error (test_example.TokenBudgetPreflightTests.test_negative_budget_raises_value_error) ... ok
+test_truncates_four_tokens_at_budget_three (test_example.TokenBudgetPreflightTests.test_truncates_four_tokens_at_budget_three) ... ok
+test_zero_budget_removes_all_tokens (test_example.TokenBudgetPreflightTests.test_zero_budget_removes_all_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

@@ -1,0 +1,67 @@
+test_direct_and_independent_match_expected_table (test_example.TokenBudgetPreflightTests.test_direct_and_independent_match_expected_table) ... 
+  test_direct_and_independent_match_expected_table (test_example.TokenBudgetPreflightTests.test_direct_and_independent_match_expected_table) (prompt='one two three four', budget=3) ... FAIL
+  test_direct_and_independent_match_expected_table (test_example.TokenBudgetPreflightTests.test_direct_and_independent_match_expected_table) (prompt='one two', budget=0) ... FAIL
+test_empty_and_whitespace_inputs_retain_none (test_example.TokenBudgetPreflightTests.test_empty_and_whitespace_inputs_retain_none) ... ok
+test_exact_fit_retains_all_without_truncation (test_example.TokenBudgetPreflightTests.test_exact_fit_retains_all_without_truncation) ... ok
+test_invalid_types_raise_type_error (test_example.TokenBudgetPreflightTests.test_invalid_types_raise_type_error) ... ok
+test_negative_budget_raises_value_error (test_example.TokenBudgetPreflightTests.test_negative_budget_raises_value_error) ... ok
+test_truncates_four_tokens_at_budget_three (test_example.TokenBudgetPreflightTests.test_truncates_four_tokens_at_budget_three) ... FAIL
+test_zero_budget_removes_all_tokens (test_example.TokenBudgetPreflightTests.test_zero_budget_removes_all_tokens) ... FAIL
+
+======================================================================
+FAIL: test_direct_and_independent_match_expected_table (test_example.TokenBudgetPreflightTests.test_direct_and_independent_match_expected_table) (prompt='one two three four', budget=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dipesh/course/chapters/en/chapter1/applied-labs/r16-t033/test_example.py", line 58, in test_direct_and_independent_match_expected_table
+    self.assertEqual(direct, independent)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Prefl[85 chars]ne', 'two', 'three', 'four'], removed_count=0, truncated=False) != Prefl[85 chars]ne', 'two', 'three'], removed_count=1, truncated=True)
+
+======================================================================
+FAIL: test_direct_and_independent_match_expected_table (test_example.TokenBudgetPreflightTests.test_direct_and_independent_match_expected_table) (prompt='one two', budget=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dipesh/course/chapters/en/chapter1/applied-labs/r16-t033/test_example.py", line 58, in test_direct_and_independent_match_expected_table
+    self.assertEqual(direct, independent)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Prefl[49 chars]ns=2, retained_tokens=['one'], removed_count=1, truncated=True) != Prefl[49 chars]ns=2, retained_tokens=[], removed_count=2, truncated=True)
+
+======================================================================
+FAIL: test_truncates_four_tokens_at_budget_three (test_example.TokenBudgetPreflightTests.test_truncates_four_tokens_at_budget_three)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dipesh/course/chapters/en/chapter1/applied-labs/r16-t033/test_example.py", line 15, in test_truncates_four_tokens_at_budget_three
+    self.assertEqual(result.retained_tokens, ["one", "two", "three"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['one', 'two', 'three', 'four'] != ['one', 'two', 'three']
+
+First list contains 1 additional elements.
+First extra element 3:
+'four'
+
+- ['one', 'two', 'three', 'four']
+?                       --------
+
++ ['one', 'two', 'three']
+
+======================================================================
+FAIL: test_zero_budget_removes_all_tokens (test_example.TokenBudgetPreflightTests.test_zero_budget_removes_all_tokens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dipesh/course/chapters/en/chapter1/applied-labs/r16-t033/test_example.py", line 35, in test_zero_budget_removes_all_tokens
+    self.assertEqual(result.retained_tokens, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['one'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'one'
+
+- ['one']
++ []
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+FAILED (failures=4)
+EXIT_CODE=1

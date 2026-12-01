@@ -233,3 +233,25 @@ Ready to try your hand at image classification? Check out our complete [image cl
 
 > [!TIP]
 > Notice the parallel between ViT and BERT: both use a special token (<code>[CLS]</code>) to capture the overall representation, both add position information to their embeddings, and both use a Transformer encoder to process the sequence of tokens/patches.
+
+## Applied Lab: Token-Budget Preflight Comparison[[applied-lab-r16-t033]]
+
+For a self-contained preflight lab comparing two deterministic token-budget calculations, see [R16-T033: Token-Budget Preflight — Compare Two Approaches](./applied-labs/r16-t033/README.md). This lab uses whitespace splitting (`str.split()`) as a **teaching approximation** rather than a model's real subword tokenizer.
+
+- **Prerequisites:** Python 3 (standard library only; no model downloads or external packages required).
+- **Fixture:** `prompt='one two three four'`, `budget=3` (plus exact-fit, empty, and zero-budget cases).
+- **Invocation:**
+
+```bash
+python3 chapters/en/chapter1/applied-labs/r16-t033/example.py
+python3 -m unittest discover -s chapters/en/chapter1/applied-labs/r16-t033 -p 'test_*.py'
+```
+
+- **Expected output (excerpt):**
+
+```text
+Whitespace-Token Budget Preflight (teaching approximation, not a real model tokenizer)
+[MATCH] prompt='one two three four' budget=3 -> direct=(retained=['one', 'two', 'three'], removed=1, truncated=True) | independent=(retained=['one', 'two', 'three'], removed=1, truncated=True)
+```
+
+- **Limitations:** Whitespace tokenization is a teaching approximation only; it does not reflect subword tokenization (BPE, WordPiece, SentencePiece), special tokens, or real hardware/model performance.
