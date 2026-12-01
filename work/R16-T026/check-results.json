@@ -1,0 +1,113 @@
+{
+  "task": "R16-T026",
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "inputs": {
+    "fixture_text": "  red   apple "
+  },
+  "expected": {
+    "normalized": "red apple",
+    "tokens": [
+      {
+        "token": "red",
+        "span": [
+          2,
+          5
+        ],
+        "slice": "red"
+      },
+      {
+        "token": "apple",
+        "span": [
+          8,
+          13
+        ],
+        "slice": "apple"
+      }
+    ],
+    "equivalent": true
+  },
+  "actual": {
+    "normalized": "red apple",
+    "tokens": [
+      {
+        "token": "red",
+        "span": [
+          2,
+          5
+        ],
+        "slice": "red"
+      },
+      {
+        "token": "apple",
+        "span": [
+          8,
+          13
+        ],
+        "slice": "apple"
+      }
+    ],
+    "equivalent": true
+  },
+  "unittest": {
+    "command": "python3 -m unittest discover -s chapters/en/chapter6/applied-labs/r16-t026 -p \"test_*.py\"",
+    "exit_code": 0,
+    "test_count": 5
+  },
+  "negative_failure_probe": {
+    "description": "Mutated red span to [1, 4] and ran assert_contract_and_equivalence",
+    "exit_code": 1,
+    "nonzero_exit_verified": true
+  },
+  "example_output": {
+    "simulated_local_only": true,
+    "fixture_input": "  red   apple ",
+    "before_baseline": {
+      "original": "  red   apple ",
+      "normalized": "red apple",
+      "tokens": [
+        {
+          "token": "red",
+          "span": [
+            2,
+            5
+          ],
+          "slice": "red"
+        },
+        {
+          "token": "apple",
+          "span": [
+            8,
+            13
+          ],
+          "slice": "apple"
+        }
+      ]
+    },
+    "after_refactored": {
+      "original": "  red   apple ",
+      "normalized": "red apple",
+      "tokens": [
+        {
+          "token": "red",
+          "span": [
+            2,
+            5
+          ],
+          "slice": "red"
+        },
+        {
+          "token": "apple",
+          "span": [
+            8,
+            13
+          ],
+          "slice": "apple"
+        }
+      ]
+    },
+    "equivalent": true
+  }
+}

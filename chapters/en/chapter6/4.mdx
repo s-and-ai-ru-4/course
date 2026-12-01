@@ -117,4 +117,24 @@ Training step | Merges the tokens corresponding to the most common pair | Merges
 Learns | Merge rules and a vocabulary | Just a vocabulary | A vocabulary with a score for each token
 Encoding | Splits a word into characters and applies the merges learned during training | Finds the longest subword starting from the beginning that is in the vocabulary, then does the same for the rest of the word | Finds the most likely split into tokens, using the scores learned during training
 
+## Applied Lab: Normalization with Offsets[[applied-lab-r16-t026]]
+
+To see how whitespace normalization preserves character offsets without loading a pretrained tokenizer, [`chapters/en/chapter6/applied-labs/r16-t026/example.py`](applied-labs/r16-t026/example.py) (documented in [`README.md`](applied-labs/r16-t026/README.md) and tested by [`test_example.py`](applied-labs/r16-t026/test_example.py)) implements a monolithic baseline (`normalize_with_offsets_baseline`) and refactors it by extracting `scan_whitespace_spans` into `normalize_with_offsets` while proving exact before/after equivalence. This is a **local deterministic simulation** using Python's standard library only—no model download, GPU, or external service is used, and its simplifications stop at whitespace splitting rather than full Unicode normalization, lowercasing, punctuation splitting, or subword tokenization.
+
+**Prerequisite:** `python3` (standard library only).
+
+**Invocation:**
+
+```bash
+python3 chapters/en/chapter6/applied-labs/r16-t026/example.py
+python3 -m unittest discover -s chapters/en/chapter6/applied-labs/r16-t026 -p "test_*.py"
+```
+
+**Fixture and expected output:**
+
+- **Fixture input:** `"  red   apple "` (2 leading spaces, 3 middle spaces, 1 trailing space)
+- **Normalized text:** `"red apple"`
+- **Token spans:** `"red"` at `[2, 5)` and `"apple"` at `[8, 13)` (`original[2:5] == "red"`, `original[8:13] == "apple"`)
+- **Equivalence check:** `equivalent: true` (`before_baseline == after_refactored`)
+
 Now let's dive into BPE!

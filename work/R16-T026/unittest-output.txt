@@ -1,0 +1,10 @@
+test_boundary_empty_whitespace_only_and_mixed_whitespace (test_example.NormalizationOffsetsTests.test_boundary_empty_whitespace_only_and_mixed_whitespace) ... ok
+test_deliberate_wrong_span_or_mismatch_fails_equivalence_check (test_example.NormalizationOffsetsTests.test_deliberate_wrong_span_or_mismatch_fails_equivalence_check) ... ok
+test_extracted_scan_whitespace_spans_responsibility (test_example.NormalizationOffsetsTests.test_extracted_scan_whitespace_spans_responsibility) ... ok
+test_failure_non_string_input_raises_type_error (test_example.NormalizationOffsetsTests.test_failure_non_string_input_raises_type_error) ... ok
+test_normal_fixture_yields_exact_spans_and_equivalence (test_example.NormalizationOffsetsTests.test_normal_fixture_yields_exact_spans_and_equivalence) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
