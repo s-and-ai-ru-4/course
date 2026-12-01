@@ -1,0 +1,10 @@
+test_boundary_empty_and_whitespace_only_input_gives_empty_dict (test_example.StreamingAggregationTests.test_boundary_empty_and_whitespace_only_input_gives_empty_dict) ... ok
+test_failure_reports_line_numbers_and_recovers_on_next_valid_input (test_example.StreamingAggregationTests.test_failure_reports_line_numbers_and_recovers_on_next_valid_input) ... ok
+test_normal_abac_counts (test_example.StreamingAggregationTests.test_normal_abac_counts) ... ok
+test_streaming_single_pass_generator_without_materializing_input (test_example.StreamingAggregationTests.test_streaming_single_pass_generator_without_materializing_input) ... ok
+test_strict_mode_raises_with_line_number_and_wrong_result_fails (test_example.StreamingAggregationTests.test_strict_mode_raises_with_line_number_and_wrong_result_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

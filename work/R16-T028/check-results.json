@@ -1,0 +1,104 @@
+{
+  "task": "R16-T028",
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "inputs": {
+    "normal_categories": [
+      "A",
+      "B",
+      "A",
+      "C"
+    ],
+    "empty_input": [],
+    "failure_and_recovery": [
+      "A",
+      "malformed_json_line_2",
+      "missing_category_line_3",
+      "B",
+      "A"
+    ]
+  },
+  "expected": {
+    "normal_counts": {
+      "A": 2,
+      "B": 1,
+      "C": 1
+    },
+    "empty_counts": {},
+    "recovery_counts": {
+      "A": 2,
+      "B": 1
+    },
+    "recovery_error_lines": [
+      2,
+      3
+    ]
+  },
+  "actual": {
+    "normal_counts": {
+      "A": 2,
+      "B": 1,
+      "C": 1
+    },
+    "empty_counts": {},
+    "recovery_counts": {
+      "A": 2,
+      "B": 1
+    },
+    "recovery_error_lines": [
+      2,
+      3
+    ]
+  },
+  "unittest": {
+    "command": "python3 -m unittest discover -s chapters/en/chapter5/applied-labs/r16-t028 -p \"test_*.py\"",
+    "exit_code": 0,
+    "test_count": 5
+  },
+  "negative_failure_probe": {
+    "description": "Asserted counts == {'A': 99} against A,B,A,C stream",
+    "exit_code": 1,
+    "nonzero_exit_verified": true
+  },
+  "example_output": {
+    "simulated_local_only": true,
+    "normal_stream": {
+      "counts": {
+        "A": 2,
+        "B": 1,
+        "C": 1
+      },
+      "errors": [],
+      "lines_seen": 4,
+      "valid_records": 4
+    },
+    "empty_stream": {
+      "counts": {},
+      "errors": [],
+      "lines_seen": 0,
+      "valid_records": 0
+    },
+    "failure_and_recovery_stream": {
+      "counts": {
+        "A": 2,
+        "B": 1
+      },
+      "errors": [
+        {
+          "line": 2,
+          "error": "line 2: malformed JSON (Expecting property name enclosed in double quotes)",
+          "recovered": true
+        },
+        {
+          "line": 3,
+          "error": "line 3: missing or non-string required field 'category'",
+          "recovered": true
+        }
+      ],
+      "lines_seen": 5,
+      "valid_records": 3
+    }
+  }
+}

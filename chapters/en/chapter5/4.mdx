@@ -269,4 +269,23 @@ next(iter(pile_dataset["train"]))
 > [!TIP]
 > ✏️ **Try it out!** Use one of the large Common Crawl corpora like [`mc4`](https://huggingface.co/datasets/mc4) or [`oscar`](https://huggingface.co/datasets/oscar) to create a streaming multilingual dataset that represents the spoken proportions of languages in a country of your choice. For example, the four national languages in Switzerland are German, French, Italian, and Romansh, so you could try creating a Swiss corpus by sampling the Oscar subsets according to their spoken proportion.
 
+## Applied Lab: Streaming JSONL Aggregation with Recovery[[applied-lab-r16-t028]]
+
+To see streaming aggregation with bounded state and line-level failure recovery without downloading multi-gigabyte corpora, [`chapters/en/chapter5/applied-labs/r16-t028/example.py`](applied-labs/r16-t028/example.py) (documented in [`README.md`](applied-labs/r16-t028/README.md) and tested by [`test_example.py`](applied-labs/r16-t028/test_example.py)) reads JSONL lines one record at a time and aggregates category counts in `counts`. This is a **local deterministic simulation** using Python's standard library only—no `datasets` download, `zstandard` stream, model, GPU, or network call is used, and its simplifications stop at small uncompressed local JSONL fixtures rather than remote `.jsonl.zst` archives or Arrow memory-mapped tables.
+
+**Prerequisite:** `python3` (standard library only).
+
+**Invocation:**
+
+```bash
+python3 chapters/en/chapter5/applied-labs/r16-t028/example.py
+python3 -m unittest discover -s chapters/en/chapter5/applied-labs/r16-t028 -p "test_*.py"
+```
+
+**Fixture and expected output:**
+
+- **Normal (`A, B, A, C`):** returns `"counts": {"A": 2, "B": 1, "C": 1}`, `"errors": []`.
+- **Empty input (`iter(())`):** returns `"counts": {}`, `"errors": []`, `"valid_records": 0`.
+- **Failure & recovery (`A`, malformed JSON on line 2, missing `category` on line 3, `B`, `A`):** reports line `2` (`malformed JSON`) and line `3` (`missing or non-string required field 'category'`) with `"recovered": true` and recovers on lines 4–5 to yield `"counts": {"A": 2, "B": 1}`.
+
 You now have all the tools you need to load and process datasets of all shapes and sizes -- but unless you're exceptionally lucky, there will come a point in your NLP journey where you'll have to actually create a dataset to solve the problem at hand. That's the topic of the next section!
