@@ -1,0 +1,11 @@
+test_boundary_and_missing_information_cases (test_example.HubIntegrationDecisionTests.test_boundary_and_missing_information_cases) ... ok
+test_callable_adapter_interface_receives_canonical_lookup (test_example.HubIntegrationDecisionTests.test_callable_adapter_interface_receives_canonical_lookup) ... ok
+test_deliberate_wrong_decision_fails_checker (test_example.HubIntegrationDecisionTests.test_deliberate_wrong_decision_fails_checker) ... ok
+test_fixture_explicitly_lists_mock_limitations (test_example.HubIntegrationDecisionTests.test_fixture_explicitly_lists_mock_limitations) ... ok
+test_normal_model_prefix_equivalence_and_space_supported_override (test_example.HubIntegrationDecisionTests.test_normal_model_prefix_equivalence_and_space_supported_override) ... ok
+test_published_decision_table_passes_checker (test_example.HubIntegrationDecisionTests.test_published_decision_table_passes_checker) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

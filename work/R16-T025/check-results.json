@@ -1,0 +1,103 @@
+{
+  "task": "R16-T025",
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "inputs": [
+    {
+      "scenario": "normal",
+      "input_facts": {
+        "reference": "huggingface/EleutherAI/gpt-j-6B",
+        "input_override": "textbox",
+        "prefer_remote_inference": true
+      }
+    },
+    {
+      "scenario": "boundary",
+      "input_facts": {
+        "reference": "spaces/abidlabs/remove-bg",
+        "input_override": "audio",
+        "prefer_remote_inference": true
+      }
+    },
+    {
+      "scenario": "missing_information",
+      "input_facts": {
+        "reference": "huggingface/unknown/unregistered-demo",
+        "input_override": null,
+        "prefer_remote_inference": true
+      }
+    }
+  ],
+  "expected": {
+    "normal": "LOAD_VIA_INFERENCE_API",
+    "boundary": "REJECT_UNSUPPORTED_OVERRIDE",
+    "missing_information": "REJECT_MISSING_METADATA"
+  },
+  "actual": {
+    "normal": "LOAD_VIA_INFERENCE_API",
+    "boundary": "REJECT_UNSUPPORTED_OVERRIDE",
+    "missing_information": "REJECT_MISSING_METADATA"
+  },
+  "unittest": {
+    "command": "python3 -m unittest discover -s chapters/en/chapter9/applied-labs/r16-t025 -p \"test_*.py\"",
+    "exit_code": 0,
+    "test_count": 6
+  },
+  "negative_failure_probe": {
+    "description": "Mutated normal scenario expected decision to REJECT_MISSING_METADATA",
+    "exit_code": 1,
+    "nonzero_exit_verified": true
+  },
+  "example_output": {
+    "simulated_adapter": true,
+    "mock_limitations": [
+      "Does not test live HTTP requests, DNS/TLS, rate limits, or Hugging Face Hub auth tokens.",
+      "Does not verify real Inference API cold starts, queueing, timeouts, or model output quality.",
+      "Does not verify live Space container builds, Gradio runtime versions, or hardware limits.",
+      "Does not launch a real Gradio Interface or embed/render browser iframes or webcam streams."
+    ],
+    "scenarios": [
+      {
+        "scenario": "normal",
+        "input_facts": {
+          "reference": "huggingface/EleutherAI/gpt-j-6B",
+          "input_override": "textbox",
+          "prefer_remote_inference": true
+        },
+        "expected_decision": "LOAD_VIA_INFERENCE_API",
+        "actual_decision": "LOAD_VIA_INFERENCE_API",
+        "canonical_reference": "huggingface/EleutherAI/gpt-j-6B",
+        "kind": "model",
+        "rationale": "Chapter 9.5 explains that passing 'huggingface/<model>' (or 'model/<model>') to gr.Interface.load() uses the Hugging Face Inference API instead of loading large model weights into local memory."
+      },
+      {
+        "scenario": "boundary",
+        "input_facts": {
+          "reference": "spaces/abidlabs/remove-bg",
+          "input_override": "audio",
+          "prefer_remote_inference": true
+        },
+        "expected_decision": "REJECT_UNSUPPORTED_OVERRIDE",
+        "actual_decision": "REJECT_UNSUPPORTED_OVERRIDE",
+        "canonical_reference": "spaces/abidlabs/remove-bg",
+        "kind": "space",
+        "rationale": "Chapter 9.5 shows that Spaces loaded via 'spaces/<space>' can customize parameters such as inputs='webcam'. Requesting an override ('audio') outside the Space's supported input modalities (['image', 'webcam']) crosses the compatibility boundary and is rejected before launch."
+      },
+      {
+        "scenario": "missing_information",
+        "input_facts": {
+          "reference": "huggingface/unknown/unregistered-demo",
+          "input_override": null,
+          "prefer_remote_inference": true
+        },
+        "expected_decision": "REJECT_MISSING_METADATA",
+        "actual_decision": "REJECT_MISSING_METADATA",
+        "canonical_reference": "huggingface/unknown/unregistered-demo",
+        "kind": "model",
+        "rationale": "When the Hub adapter returns no metadata for the requested reference, it cannot establish whether the target exists or supports the Inference API or Space runtime, so integration is rejected rather than assumed."
+      }
+    ]
+  }
+}
