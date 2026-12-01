@@ -1,0 +1,12 @@
+test_default_fixture_trace_and_invariants (test_example.TokenBudgetTraceTests.test_default_fixture_trace_and_invariants) ... ok
+test_empty_and_whitespace_inputs_retain_none (test_example.TokenBudgetTraceTests.test_empty_and_whitespace_inputs_retain_none) ... ok
+test_exact_fit_has_zero_removed (test_example.TokenBudgetTraceTests.test_exact_fit_has_zero_removed) ... ok
+test_invalid_types_rejected (test_example.TokenBudgetTraceTests.test_invalid_types_rejected) ... ok
+test_invariant_checker_catches_corrupted_final_state (test_example.TokenBudgetTraceTests.test_invariant_checker_catches_corrupted_final_state) ... ok
+test_negative_budget_rejected (test_example.TokenBudgetTraceTests.test_negative_budget_rejected) ... ok
+test_zero_budget_removes_all_tokens (test_example.TokenBudgetTraceTests.test_zero_budget_removes_all_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

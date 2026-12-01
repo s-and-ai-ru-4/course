@@ -226,3 +226,30 @@ Let's test what you learned in this chapter!
 		}
 	]}
 />
+
+## Applied Lab: Token-Budget State Trace and Invariants[[applied-lab-r16-t034]]
+
+For a self-contained lab that records intermediate state (`input`, `tokens`, `budget`, `retained`, `removed`, `final`) and verifies invariants linking those steps to the final output, see [R16-T034: Token-Budget Preflight — Invariant and State Trace](./applied-labs/r16-t034/README.md). This lab uses whitespace splitting (`str.split()`) as a **teaching approximation** rather than a model's real tokenizer.
+
+- **Prerequisites:** Python 3 (standard library only; no external packages or model downloads required).
+- **Fixture:** `prompt='one two three four'`, `budget=3` -> `retained=['one', 'two', 'three']`, `removed_count=1`.
+- **Invocation:**
+
+```bash
+python3 chapters/en/chapter4/applied-labs/r16-t034/example.py
+python3 -m unittest discover -s chapters/en/chapter4/applied-labs/r16-t034 -p 'test_*.py'
+```
+
+- **Expected output:**
+
+```text
+Whitespace-Token Budget State Trace (teaching approximation, not a real model tokenizer)
+step=input: {'prompt': 'one two three four', 'budget': 3}
+step=tokens: {'tokens': ['one', 'two', 'three', 'four'], 'total_tokens': 4}
+step=budget: {'budget': 3, 'total_tokens': 4}
+step=retained: {'retained_tokens': ['one', 'two', 'three'], 'retained_count': 3}
+step=removed: {'removed_count': 1, 'truncated': True}
+step=final: {'prompt': 'one two three four', 'budget': 3, 'total_tokens': 4, 'retained_tokens': ['one', 'two', 'three'], 'removed_count': 1, 'truncated': True}
+```
+
+- **Limitations:** Whitespace tokenization is a teaching approximation only; it does not model subword tokenizers, special tokens, or real hardware/service behavior.

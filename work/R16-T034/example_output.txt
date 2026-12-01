@@ -1,0 +1,7 @@
+Whitespace-Token Budget State Trace (teaching approximation, not a real model tokenizer)
+step=input: {'prompt': 'one two three four', 'budget': 3}
+step=tokens: {'tokens': ['one', 'two', 'three', 'four'], 'total_tokens': 4}
+step=budget: {'budget': 3, 'total_tokens': 4}
+step=retained: {'retained_tokens': ['one', 'two', 'three'], 'retained_count': 3}
+step=removed: {'removed_count': 1, 'truncated': True}
+step=final: {'prompt': 'one two three four', 'budget': 3, 'total_tokens': 4, 'retained_tokens': ['one', 'two', 'three'], 'removed_count': 1, 'truncated': True}

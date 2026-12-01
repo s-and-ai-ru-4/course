@@ -1,0 +1,35 @@
+test_default_fixture_trace_and_invariants (test_example.TokenBudgetTraceTests.test_default_fixture_trace_and_invariants) ... FAIL
+test_empty_and_whitespace_inputs_retain_none (test_example.TokenBudgetTraceTests.test_empty_and_whitespace_inputs_retain_none) ... ok
+test_exact_fit_has_zero_removed (test_example.TokenBudgetTraceTests.test_exact_fit_has_zero_removed) ... ok
+test_invalid_types_rejected (test_example.TokenBudgetTraceTests.test_invalid_types_rejected) ... ok
+test_invariant_checker_catches_corrupted_final_state (test_example.TokenBudgetTraceTests.test_invariant_checker_catches_corrupted_final_state) ... ok
+test_negative_budget_rejected (test_example.TokenBudgetTraceTests.test_negative_budget_rejected) ... ok
+test_zero_budget_removes_all_tokens (test_example.TokenBudgetTraceTests.test_zero_budget_removes_all_tokens) ... FAIL
+
+======================================================================
+FAIL: test_default_fixture_trace_and_invariants (test_example.TokenBudgetTraceTests.test_default_fixture_trace_and_invariants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dipesh/course/chapters/en/chapter4/applied-labs/r16-t034/test_example.py", line 9, in test_default_fixture_trace_and_invariants
+    verify_trace_invariants(result)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/dipesh/course/chapters/en/chapter4/applied-labs/r16-t034/example.py", line 88, in verify_trace_invariants
+    raise AssertionError("Token conservation invariant violated: retained + removed != total")
+AssertionError: Token conservation invariant violated: retained + removed != total
+
+======================================================================
+FAIL: test_zero_budget_removes_all_tokens (test_example.TokenBudgetTraceTests.test_zero_budget_removes_all_tokens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dipesh/course/chapters/en/chapter4/applied-labs/r16-t034/test_example.py", line 28, in test_zero_budget_removes_all_tokens
+    verify_trace_invariants(result)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/dipesh/course/chapters/en/chapter4/applied-labs/r16-t034/example.py", line 88, in verify_trace_invariants
+    raise AssertionError("Token conservation invariant violated: retained + removed != total")
+AssertionError: Token conservation invariant violated: retained + removed != total
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=2)
+EXIT_CODE=1
