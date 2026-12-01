@@ -1,0 +1,77 @@
+{
+  "task": "R16-T027",
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "inputs": {
+    "valid_two_split_counts": {
+      "train": 2,
+      "validation": 1
+    },
+    "missing_label_line": "train line 2",
+    "duplicate_id": "iss-101 across train line 1 and validation line 1"
+  },
+  "expected": {
+    "valid": true,
+    "total_records": 3,
+    "unique_ids": 3,
+    "missing_label_error": "train line 2: missing required field 'label'",
+    "duplicate_id_error": "validation line 1: duplicate id 'iss-101' (already seen in train line 1)"
+  },
+  "actual": {
+    "valid": true,
+    "total_records": 3,
+    "unique_ids": 3,
+    "missing_label_error": "train line 2: missing required field 'label'",
+    "duplicate_id_error": "validation line 1: duplicate id 'iss-101' (already seen in train line 1)"
+  },
+  "unittest": {
+    "command": "python3 -m unittest discover -s chapters/en/chapter5/applied-labs/r16-t027 -p \"test_*.py\"",
+    "exit_code": 0,
+    "test_count": 6
+  },
+  "negative_failure_probe": {
+    "description": "Asserted total_records == 99 against valid 3-record fixture",
+    "exit_code": 1,
+    "nonzero_exit_verified": true
+  },
+  "example_output": {
+    "simulated_local_only": true,
+    "valid_two_split": {
+      "valid": true,
+      "splits": {
+        "train": {
+          "count": 2,
+          "ids": [
+            "iss-101",
+            "iss-102"
+          ],
+          "labels": {
+            "bug": 1,
+            "docs": 1
+          }
+        },
+        "validation": {
+          "count": 1,
+          "ids": [
+            "iss-103"
+          ],
+          "labels": {
+            "enhancement": 1
+          }
+        }
+      },
+      "total_records": 3,
+      "unique_ids": 3
+    },
+    "missing_label_failure": {
+      "failed": true,
+      "error": "train line 2: missing required field 'label'"
+    },
+    "duplicate_id_failure": {
+      "failed": true,
+      "error": "validation line 1: duplicate id 'iss-101' (already seen in train line 1)"
+    }
+  }
+}

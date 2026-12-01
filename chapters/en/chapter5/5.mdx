@@ -385,4 +385,23 @@ That's it! We've seen in this section that creating a good dataset can be quite 
 > [!TIP]
 > ✏️ **Try it out!** Go through the steps we took in this section to create a dataset of GitHub issues for your favorite open source library (pick something other than 🤗 Datasets, of course!). For bonus points, fine-tune a multilabel classifier to predict the tags present in the `labels` field.
 
+## Applied Lab: Local JSONL Dataset Manifest Validation[[applied-lab-r16-t027]]
+
+Before uploading a custom JSONL corpus to the Hugging Face Hub, validating schema fields, stable IDs, and split provenance catches malformed records and train/validation leakage early. The worked example in [`chapters/en/chapter5/applied-labs/r16-t027/example.py`](applied-labs/r16-t027/example.py) (documented in [`README.md`](applied-labs/r16-t027/README.md) and regression-tested in [`test_example.py`](applied-labs/r16-t027/test_example.py)) validates local `train` and `validation` JSONL splits for required `id`, `text`, and `label` fields and cross-split ID uniqueness. This is a **local deterministic simulation** using Python's standard library only—no GitHub REST API call, Hub upload, `datasets` download, model, or GPU is used, and its simplifications stop at single-label `id`/`text`/`label` records rather than full multi-label GitHub issue payloads.
+
+**Prerequisite:** `python3` (standard library only).
+
+**Invocation:**
+
+```bash
+python3 chapters/en/chapter5/applied-labs/r16-t027/example.py
+python3 -m unittest discover -s chapters/en/chapter5/applied-labs/r16-t027 -p "test_*.py"
+```
+
+**Fixture and expected output:**
+
+- **Valid two-split fixture (`WORKED_VALID_FIXTURE`):** 2 `train` records (`iss-101`, `iss-102`) + 1 `validation` record (`iss-103`) → `"valid": true`, `"total_records": 3`, `"unique_ids": 3`.
+- **Missing label (`WORKED_MISSING_LABEL_FIXTURE`):** `train` line 2 omits `"label"` → fails with `"train line 2: missing required field 'label'"`.
+- **Duplicate cross-split ID (`WORKED_DUPLICATE_ID_FIXTURE`):** `"iss-101"` appears in both `train` line 1 and `validation` line 1 → fails with `"validation line 1: duplicate id 'iss-101' (already seen in train line 1)"`.
+
 

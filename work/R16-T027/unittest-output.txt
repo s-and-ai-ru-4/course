@@ -1,0 +1,11 @@
+test_boundary_empty_split_missing_split_and_invalid_json (test_example.DatasetManifestValidationTests.test_boundary_empty_split_missing_split_and_invalid_json) ... ok
+test_deliberate_wrong_result_causes_assertion_failure (test_example.DatasetManifestValidationTests.test_deliberate_wrong_result_causes_assertion_failure) ... ok
+test_failure_duplicate_ids_across_splits (test_example.DatasetManifestValidationTests.test_failure_duplicate_ids_across_splits) ... ok
+test_failure_missing_label_reports_line_number (test_example.DatasetManifestValidationTests.test_failure_missing_label_reports_line_number) ... ok
+test_normal_two_split_manifest_file_on_disk_passes (test_example.DatasetManifestValidationTests.test_normal_two_split_manifest_file_on_disk_passes) ... ok
+test_worked_example_regression (test_example.DatasetManifestValidationTests.test_worked_example_regression) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
