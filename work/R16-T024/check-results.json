@@ -1,0 +1,153 @@
+{
+  "task": "R16-T024",
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "inputs": {
+    "client_caps": [
+      "resources",
+      "tools"
+    ],
+    "server_caps": [
+      "prompts",
+      "tools"
+    ],
+    "invocations": [
+      "tools",
+      "resources"
+    ]
+  },
+  "expected": {
+    "negotiated": [
+      "tools"
+    ],
+    "allowed_ok": true,
+    "allowed_dispatched": true,
+    "rejected_ok": false,
+    "rejected_dispatched": false,
+    "rejected_error": "capability_not_negotiated: resources"
+  },
+  "actual": {
+    "negotiated": [
+      "tools"
+    ],
+    "allowed_ok": true,
+    "allowed_dispatched": true,
+    "rejected_ok": false,
+    "rejected_dispatched": false,
+    "rejected_error": "capability_not_negotiated: resources"
+  },
+  "unittest": {
+    "command": "python3 -m unittest discover -s chapters/en/chapter1/applied-labs/r16-t024 -p \"test_*.py\"",
+    "exit_code": 0,
+    "test_count": 5
+  },
+  "negative_failure_probe": {
+    "exit_code": 1,
+    "nonzero_exit_verified": true
+  },
+  "example_output": {
+    "fixture": {
+      "client_caps": [
+        "resources",
+        "tools"
+      ],
+      "server_caps": [
+        "prompts",
+        "tools"
+      ],
+      "negotiated": [
+        "tools"
+      ]
+    },
+    "allowed_invocation": {
+      "ok": true,
+      "requested": "tools",
+      "negotiated": [
+        "tools"
+      ],
+      "dispatched": true,
+      "output": {
+        "simulated": true,
+        "capability": "tools",
+        "echo": {
+          "name": "local_echo"
+        }
+      },
+      "error": null,
+      "trace": [
+        {
+          "step": "discover",
+          "client_caps": [
+            "resources",
+            "tools"
+          ],
+          "server_caps": [
+            "prompts",
+            "tools"
+          ]
+        },
+        {
+          "step": "intersect",
+          "negotiated": [
+            "tools"
+          ]
+        },
+        {
+          "step": "gate",
+          "requested": "tools",
+          "allowed": true,
+          "reason": "negotiated"
+        },
+        {
+          "step": "dispatch",
+          "capability": "tools",
+          "dispatched": true,
+          "handler_output": {
+            "simulated": true,
+            "capability": "tools",
+            "echo": {
+              "name": "local_echo"
+            }
+          }
+        }
+      ]
+    },
+    "rejected_invocation": {
+      "ok": false,
+      "requested": "resources",
+      "negotiated": [
+        "tools"
+      ],
+      "dispatched": false,
+      "output": null,
+      "error": "capability_not_negotiated: resources",
+      "trace": [
+        {
+          "step": "discover",
+          "client_caps": [
+            "resources",
+            "tools"
+          ],
+          "server_caps": [
+            "prompts",
+            "tools"
+          ]
+        },
+        {
+          "step": "intersect",
+          "negotiated": [
+            "tools"
+          ]
+        },
+        {
+          "step": "gate",
+          "requested": "resources",
+          "allowed": false,
+          "reason": "capability_not_negotiated: resources"
+        }
+      ]
+    }
+  }
+}

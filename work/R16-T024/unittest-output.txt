@@ -1,0 +1,10 @@
+test_boundary_disjoint_and_empty_capability_sets (test_example.CapabilityNegotiationTests.test_boundary_disjoint_and_empty_capability_sets) ... ok
+test_boundary_invalid_inputs_and_missing_handler (test_example.CapabilityNegotiationTests.test_boundary_invalid_inputs_and_missing_handler) ... ok
+test_deliberate_wrong_result_breaks_invariant (test_example.CapabilityNegotiationTests.test_deliberate_wrong_result_breaks_invariant) ... ok
+test_failure_rejects_unnegotiated_resources_before_dispatch (test_example.CapabilityNegotiationTests.test_failure_rejects_unnegotiated_resources_before_dispatch) ... ok
+test_normal_negotiates_tools_and_dispatches (test_example.CapabilityNegotiationTests.test_normal_negotiates_tools_and_dispatches) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

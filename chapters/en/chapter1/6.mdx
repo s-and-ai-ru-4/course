@@ -197,6 +197,26 @@ dimensions \\(l_{1} \times d_{1}\\) and \\(l_{2} \times d_{2}\\), such that \\(l
 step \\(j\\) in E is obtained by concatenating the embeddings for timestep \\(j \% l1\\) in E1 and \\(j // l1\\)
 in E2.
 
+## Applied Lab: Capability Negotiation and Feature Gating[[applied-lab-r16-t024]]
+
+When integrating a Transformer-based assistant with an external runtime or tool server, capability discovery, set intersection, and pre-dispatch feature gating ensure that a client only invokes features both sides support. The local lab in [`chapters/en/chapter1/applied-labs/r16-t024/example.py`](applied-labs/r16-t024/example.py) (documented in [`README.md`](applied-labs/r16-t024/README.md) and tested by [`test_example.py`](applied-labs/r16-t024/test_example.py)) models this contract deterministically using **simulated/mocked** local fixtures—no model download, GPU, paid provider, or network transport is used. Its simplifications stop at static string capability sets and an in-memory mock dispatch table rather than live protocol handshakes or real model inference.
+
+**Prerequisite:** `python3` (standard library only).
+
+**Invocation:**
+
+```bash
+python3 chapters/en/chapter1/applied-labs/r16-t024/example.py
+python3 -m unittest discover -s chapters/en/chapter1/applied-labs/r16-t024 -p "test_*.py"
+```
+
+**Fixture and expected output:**
+
+- **Fixture:** `client_caps = {"tools", "resources"}`, `server_caps = {"tools", "prompts"}`
+- **Negotiated set:** `["tools"]`
+- **Allowed invocation (`"tools"`):** records `discover -> intersect -> gate -> dispatch` and returns `"ok": true`, `"dispatched": true`, and the simulated handler output (`"simulated": true`).
+- **Rejected invocation (`"resources"`):** records `discover -> intersect -> gate` (stopping before `dispatch`) and returns `"ok": false`, `"dispatched": false`, `"output": null`, and `"error": "capability_not_negotiated: resources"`.
+
 ## Conclusion[[conclusion]]
 
 In this section, we've explored the three main Transformer architectures and some specialized attention mechanisms. Understanding these architectural differences is crucial for selecting the right model for your specific NLP task.
