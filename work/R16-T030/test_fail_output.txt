@@ -1,0 +1,49 @@
+test_empty_records_returns_empty_list (test_example.DatasetSelectionScenarioTests.test_empty_records_returns_empty_list) ... ok
+test_invalid_types_raise_type_error (test_example.DatasetSelectionScenarioTests.test_invalid_types_raise_type_error) ... ok
+test_missing_key_raises_key_error (test_example.DatasetSelectionScenarioTests.test_missing_key_raises_key_error) ... ok
+test_q1_predict_output_inclusive_threshold (test_example.DatasetSelectionScenarioTests.test_q1_predict_output_inclusive_threshold)
+Q1 (Predict output): score >= 5 projected to 'id' yields ['id2', 'id3'] in order. ... FAIL
+test_q2_diagnose_failure_source_immutability_preserved (test_example.DatasetSelectionScenarioTests.test_q2_diagnose_failure_source_immutability_preserved)
+Q2 (Diagnose failure): source list and dicts must remain unmutated. ... ok
+test_q3_choose_boundary_policy_inclusive_vs_strict (test_example.DatasetSelectionScenarioTests.test_q3_choose_boundary_policy_inclusive_vs_strict)
+Q3 (Boundary policy): inclusive >= 5 keeps boundary rows; strict > 5 drops them. ... FAIL
+
+======================================================================
+FAIL: test_q1_predict_output_inclusive_threshold (test_example.DatasetSelectionScenarioTests.test_q1_predict_output_inclusive_threshold)
+Q1 (Predict output): score >= 5 projected to 'id' yields ['id2', 'id3'] in order.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dipesh/course/chapters/en/chapter5/applied-labs/r16-t030/test_example.py", line 14, in test_q1_predict_output_inclusive_threshold
+    self.assertEqual(result, ["id2", "id3"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['id2', 'id3']
+
+Second list contains 2 additional elements.
+First extra element 0:
+'id2'
+
+- []
++ ['id2', 'id3']
+
+======================================================================
+FAIL: test_q3_choose_boundary_policy_inclusive_vs_strict (test_example.DatasetSelectionScenarioTests.test_q3_choose_boundary_policy_inclusive_vs_strict)
+Q3 (Boundary policy): inclusive >= 5 keeps boundary rows; strict > 5 drops them.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dipesh/course/chapters/en/chapter5/applied-labs/r16-t030/test_example.py", line 27, in test_q3_choose_boundary_policy_inclusive_vs_strict
+    self.assertEqual(inclusive_out, ["id2", "id3"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['id2', 'id3']
+
+Second list contains 2 additional elements.
+First extra element 0:
+'id2'
+
+- []
++ ['id2', 'id3']
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=2)
+EXIT_CODE=1

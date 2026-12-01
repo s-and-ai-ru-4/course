@@ -718,3 +718,27 @@ And that's it for our excursion into data wrangling with 🤗 Datasets! Now that
 2. Use the `summarization` pipeline from [Chapter 1](/course/chapter1) to generate summaries of the reviews.
 
 Next, we'll take a look at how 🤗 Datasets can enable you to work with huge datasets without blowing up your laptop!
+
+## Applied Lab: Dataset Filtering and Column Projection Scenario[[applied-lab-r16-t030]]
+
+For a self-contained scenario lab on deterministic row filtering (`score >= 5`) and column projection (`id`) with ID, order, and source-immutability preservation, see [R16-T030: Dataset Filtering and Column Projection — Scenario Assessment](./applied-labs/r16-t030/README.md). This lab is a Python-standard-library **teaching simulation** and includes three applied scenario checks (predict output, diagnose immutability failure, choose boundary policy).
+
+- **Prerequisites:** Python 3 (standard library only; no external packages or dataset downloads required).
+- **Fixture:** `(id1, score=2)`, `(id2, score=5)`, `(id3, score=5)` -> filter `score >= 5`, project `id` -> `['id2', 'id3']`.
+- **Invocation:**
+
+```bash
+python3 chapters/en/chapter5/applied-labs/r16-t030/example.py
+python3 -m unittest discover -s chapters/en/chapter5/applied-labs/r16-t030 -p 'test_*.py'
+```
+
+- **Expected output:**
+
+```text
+Dataset Filtering and Column Projection (standard-library simulation)
+Source records: [{'id': 'id1', 'score': 2}, {'id': 'id2', 'score': 5}, {'id': 'id3', 'score': 5}]
+Filtered (score >= 5) & projected ('id'): ['id2', 'id3']
+Boundary check (strict score > 5): []
+```
+
+- **Limitations:** Uses in-memory Python mappings rather than Arrow-backed `datasets.Dataset` tables or streaming datasets.

@@ -1,0 +1,4 @@
+Dataset Filtering and Column Projection (standard-library simulation)
+Source records: [{'id': 'id1', 'score': 2}, {'id': 'id2', 'score': 5}, {'id': 'id3', 'score': 5}]
+Filtered (score >= 5) & projected ('id'): ['id2', 'id3']
+Boundary check (strict score > 5): []
